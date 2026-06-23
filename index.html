@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Structural Beam Analysis Tool</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1><i class="ti ti-ruler-measure" aria-hidden="true"></i> Structural Beam Analysis</h1>
+    <p>Simply supported beam — reactions, shear force, bending moment &amp; stress check</p>
+  </header>
+
+  <div class="two-col">
+    <div class="card">
+      <h2>Beam geometry</h2>
+      <div class="field">
+        <label for="span">Span length (m)</label>
+        <input type="number" id="span" value="6" min="0.1" step="0.1">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Cross-section (rectangular)</h2>
+      <div class="three-col">
+        <div class="field">
+          <label for="bwidth">Width b (mm)</label>
+          <input type="number" id="bwidth" value="150" min="1">
+        </div>
+        <div class="field">
+          <label for="depth">Depth d (mm)</label>
+          <input type="number" id="depth" value="300" min="1">
+        </div>
+        <div class="field">
+          <label for="sigma">σ<sub>allow</sub> (MPa)</label>
+          <input type="number" id="sigma" value="10" min="0.1" step="0.1">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Loads</h2>
+    <div id="loads-container"></div>
+    <div>
+      <button class="btn-add" onclick="addLoad('point')">
+        <i class="ti ti-bolt" aria-hidden="true"></i> Point load
+      </button>
+      <button class="btn-add" onclick="addLoad('udl')">
+        <i class="ti ti-align-justified" aria-hidden="true"></i> UDL
+      </button>
+    </div>
+  </div>
+
+  <div class="error-msg" id="error-msg"></div>
+
+  <button class="btn-analyze" onclick="analyze()">
+    <i class="ti ti-calculator" aria-hidden="true"></i> Analyze beam
+  </button>
+
+  <div class="results" id="results">
+    <svg id="beam-diagram" class="beam-svg" viewBox="0 0 700 130" role="img" aria-label="Beam diagram showing loads and support reactions"></svg>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Reaction A</div>
+        <div class="metric-val" id="ra">—</div>
+        <div class="metric-unit">kN</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Reaction B</div>
+        <div class="metric-val" id="rb">—</div>
+        <div class="metric-unit">kN</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Max shear</div>
+        <div class="metric-val" id="vmax">—</div>
+        <div class="metric-unit">kN</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Max moment</div>
+        <div class="metric-val" id="mmax">—</div>
+        <div class="metric-unit">kN·m</div>
+      </div>
+    </div>
+
+    <div class="card chart-wrap">
+      <div class="chart-label">Shear force diagram (kN)</div>
+      <div class="canvas-container">
+        <canvas id="sfd" role="img" aria-label="Shear force diagram"></canvas>
+      </div>
+    </div>
+
+    <div class="card chart-wrap">
+      <div class="chart-label">Bending moment diagram (kN·m)</div>
+      <div class="canvas-container">
+        <canvas id="bmd" role="img" aria-label="Bending moment diagram"></canvas>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="stress-result" id="stress-result"></div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
